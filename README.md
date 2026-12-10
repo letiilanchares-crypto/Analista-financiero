@@ -9,3 +9,5 @@ App web instalable (PWA) para aprender a analizar estados financieros y entender
 - `build-icons.js`: genera los iconos al publicar
 
 Netlify publica automáticamente cada cambio en la rama `main`.
+
+Última comprobación de publicación automática: 10/12/2026.
