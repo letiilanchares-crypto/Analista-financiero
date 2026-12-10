@@ -1,7 +1,7 @@
 /* Contenido del curso. Cifras reales: cuentas anuales y notas de resultados oficiales de cada empresa.
    Casos prácticos: empresas ficticias con cifras ilustrativas, salvo donde se indica. */
 window.CURSO=[
-{id:"P",t:"Principiante",sub:"Leer los tres estados financieros con soltura",col:"#2e7d6b",ch:[
+{id:"P",t:"Principiante",sub:"Leer los tres estados financieros con soltura",col:"#12a37f",ch:[
 
 {id:"p1",t:"Los tres estados financieros",emp:"Inditex",s:[
 {h:"Tres documentos, tres preguntas",p:["Unas cuentas anuales responden a tres preguntas distintas. Aprende a asociar cada pregunta con su documento y nunca te perderás:"],tb:{h:["Documento","Pregunta que responde"],r:[["Balance","¿Qué tiene y qué debe la empresa en un día concreto?"],["Cuenta de resultados","¿Ganó o perdió dinero durante el periodo?"],["Estado de flujos de efectivo","¿Cuánto dinero real entró y salió?"]]}},
@@ -83,7 +83,7 @@ q:[
 {q:"El informe de auditoría de una empresa sale «con salvedades». ¿Qué significa?",o:["Que las cuentas son perfectas","Que el auditor considera las cuentas fieles salvo en aspectos concretos que describe, y hay que leerlos","Que la empresa está en quiebra","Que el auditor no ha podido revisar nada"],c:1,e:"Una salvedad señala un problema concreto, como una valoración discutible o falta de información. La denegación de opinión, en cambio, significa que el auditor no ha podido formarse una opinión."}]}
 ]},
 
-{id:"M",t:"Medio",sub:"Ratios para juzgar rentabilidad, liquidez y deuda",col:"#c07d0e",ch:[
+{id:"M",t:"Medio",sub:"Ratios para juzgar rentabilidad, liquidez y deuda",col:"#e5880b",ch:[
 
 {id:"m1",t:"Márgenes y modelos de negocio",emp:"Inditex · Mercadona · Apple",s:[
 {h:"Los márgenes clave",p:["<b>Margen bruto</b> = margen bruto / ventas","<b>Margen EBITDA</b> = EBITDA / ventas","<b>Margen operativo (EBIT)</b> = EBIT / ventas","<b>Margen neto</b> = beneficio neto / ventas","<b>Margen de caja libre</b> = FCF / ventas"]},
@@ -166,7 +166,7 @@ q:[
 {q:"Muebles Roble negocia pagar a sus proveedores a 80 días en lugar de a 50 (coste de ventas de 438). ¿Cuánta caja libera?",o:["36","30","60","18"],c:0,e:"Cada día de pago adicional equivale a 438 / 365 = 1,2 millones. Treinta días más son 36 millones."}]}
 ]},
 
-{id:"E",t:"Experto",sub:"Calidad del beneficio, valor, fraude y sectores especiales",col:"#c8371e",ch:[
+{id:"E",t:"Experto",sub:"Calidad del beneficio, valor, fraude y sectores especiales",col:"#f2545b",ch:[
 
 {id:"e1",t:"Calidad del beneficio",emp:"Coca-Cola · Telefónica",s:[
 {h:"Reportado frente a ajustado",p:["Muchas empresas publican cifras «ajustadas», «comparables» o «subyacentes» que excluyen partidas que consideran no recurrentes.","Son útiles, pero cada ajuste hay que entenderlo."],key:"Si un gasto «extraordinario» se repite todos los años, no es extraordinario: forma parte del negocio."},

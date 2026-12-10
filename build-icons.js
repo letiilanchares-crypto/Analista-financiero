@@ -5,10 +5,10 @@ const crc=b=>{let c=0xffffffff;for(const x of b)c=T[(c^x)&255]^(c>>>8);return (c
 const chunk=(t,d)=>{const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const td=Buffer.concat([Buffer.from(t),d]);const c=Buffer.alloc(4);c.writeUInt32BE(crc(td));return Buffer.concat([l,td,c])};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function icon(size,pad){
-  const px=Buffer.alloc(size*size*3),bg=hex('#141210');
+  const px=Buffer.alloc(size*size*3),bg=hex('#1c1a22');
   for(let i=0;i<size*size;i++)px.set(bg,i*3);
   const m=Math.round(size*(0.22+pad)),w=Math.floor((size-2*m)/5),base=size-m,r=Math.max(2,Math.floor(w/4));
-  [['#2e7d6b',.45],['#c07d0e',.7],['#c8371e',1]].forEach(([c,h],i)=>{
+  [['#12a37f',.45],['#f0a21a',.7],['#f2545b',1]].forEach(([c,h],i)=>{
     const x0=m+i*2*w,x1=x0+w+Math.floor(w/3),top=base-Math.round((size-2*m)*h),col=hex(c);
     for(let y=top;y<=base;y++)for(let x=x0;x<=x1;x++){
       const cx=x<x0+r?x0+r:x>x1-r?x1-r:x,cy=y<top+r?top+r:y>base-r?base-r:y;
