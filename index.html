@@ -199,6 +199,12 @@ h1,h2,h3{letter-spacing:-.025em}
 .hb .t i{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--lv) 35%,var(--panel));animation:grow .7s ease-out}.hb .r.hl .t i{background:var(--lv)}
 .hb .r b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @keyframes rise{from{transform:scaleY(0)}}
+.nth{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.nth h3{flex:1}
+.who{flex:none;width:44px;height:44px;margin-top:2px;border-radius:14px;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--lv) 12%,var(--panel));color:var(--lv);transition:background .2s,color .2s}
+.who svg{width:22px;height:22px}.who.on{background:var(--lv);color:#fff}
+.wbox{background:color-mix(in srgb,var(--lv) 8%,var(--panel));border-radius:16px;padding:12px 14px;margin:0 0 6px;animation:in .2s}
+.wbox>b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--lv);margin-bottom:6px}
+.wbox p{margin:0 0 8px;font-size:14.5px!important;line-height:1.45!important}.wbox p:last-child{margin:0}.wbox strong{display:block;font-size:15px}
 @media(max-width:380px){.brand{display:flex;font-size:0;gap:0}}
 </style>
 <script src="curso.js"></script>
@@ -210,6 +216,7 @@ flame:'<svg class="f" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4
 heart:'<svg class="h" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>',
 check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
 lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+who:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A4.6 4.6 0 0 1 21 18.5"/></svg>',
 close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>'};
 
@@ -309,7 +316,7 @@ const fd=(v,d)=>{const n=v<0,a=Math.abs(v);let [i,f]=a.toFixed(d).split('.');i=i
 function chartH(c){const mx=Math.max(...c.v),d=c.dec!=null?c.dec:(c.v.every(Number.isInteger)?0:1),u=c.u?(c.u==='%'||c.u==='€'||c.u==='x'?' '+c.u:' '+c.u):'';
   if(c.l.length>4)return `<figure class="vc"><figcaption>${c.t}</figcaption><div class="hb">${c.l.map((l,i)=>`<div class="r${i===c.hl?' hl':''}"><span>${l}</span><div class="t"><i style="width:${Math.max(3,c.v[i]/mx*100)}%"></i></div><b>${fd(c.v[i],d)}${u}</b></div>`).join('')}</div></figure>`;
   return `<figure class="vc"><figcaption>${c.t}</figcaption><div class="cols">${c.l.map((l,i)=>`<div class="col${i===c.hl?' hl':''}"><span class="cv">${fd(c.v[i],d)}${u}</span><i style="height:${Math.max(4,c.v[i]/mx*78)}%"></i><span class="cl">${l}</span></div>`).join('')}</div></figure>`}
-let edSel=null;
+let edSel=null;const openWho=new Set();
 const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return ds(d)};
 function applyPend(){const n=S.nw;if(n.pend&&n.pendFrom&&today()>=n.pendFrom){n.lvl=n.pend;n.pend=null;n.pendFrom='';save()}}
 const hsh=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
@@ -338,7 +345,7 @@ function news(){
   const reg=S.reg==='mundo'?'mundo':'es',list=ed[reg];
   h+=`<div class="rg"><button data-reg="es" aria-pressed="${reg==='es'}">España · ${ed.es.length}</button><button data-reg="mundo" aria-pressed="${reg==='mundo'}">Mundo · ${ed.mundo.length}</button></div>`;
   list.forEach((it,i)=>{const v=it.n[l];
-    h+=`<article class="nc"><div class="ntop"><span class="chip">${it.tema}</span><span class="nnum">${i+1} de ${list.length}</span></div><h3>${it.titulo}</h3>${v.t.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<div class="key"><b>En una frase:</b> ${v.f}</div>`;
+    h+=`<article class="nc"><div class="ntop"><span class="chip">${it.tema}</span><span class="nnum">${i+1} de ${list.length}</span></div><div class="nth"><h3>${it.titulo}</h3>${it.p?`<button class="who${openWho.has(it.id)?' on':''}" data-who="${it.id}" aria-expanded="${openWho.has(it.id)}" aria-label="Quién es quién en esta noticia" title="Quién es quién">${ICON.who}</button>`:''}</div>${it.p&&openWho.has(it.id)?`<div class="wbox"><b>Quién es quién</b>${it.p.map(([n,d])=>`<p><strong>${n}</strong>${d}</p>`).join('')}</div>`:''}${v.t.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<div class="key"><b>En una frase:</b> ${v.f}</div>`;
     if(it.d)h+=`<div class="dash"><h4>Los datos clave</h4><div class="dk">${it.d.kpi.map(([a,b,t])=>`<div class="${t||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div>${it.d.chart?chartH(it.d.chart):''}</div>`;
     h+=`<div class="wt"><h4>Test de palabras</h4>${v.w.map((w,j)=>{const k=it.id+':'+j,a=ans[k];
       return `<div class="wq"><p>¿Qué significa «${w.p}»?</p><div class="wo">${ord3(k).map(o=>{let c='';if(a){if(o===w.c)c='ok';else if(o===a.o)c='ko'}return `<button class="${c}" data-wk="${k}" data-wo="${o}" ${a?'disabled':''}>${w.o[o]}</button>`}).join('')}</div>${a?`<p class="wf"><b class="${a.ok?'okc':'koc'}">${a.ok?'¡Correcto! +5 XP':'No es esa.'}</b> ${w.e}</p>`:''}</div>`}).join('')}</div>`;
@@ -360,6 +367,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 V.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.wk)return answerWord(b.dataset.wk,+b.dataset.wo);
+  if(b.dataset.who){const k=b.dataset.who;openWho.has(k)?openWho.delete(k):openWho.add(k);const y=window.scrollY;news();window.scrollTo(0,y);return}
   if(b.dataset.reg){S.reg=b.dataset.reg;save();news();return}
   if(b.dataset.ed){edSel=b.dataset.ed;news();return}
   if(b.dataset.ch)return start(b.dataset.ch);

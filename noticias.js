@@ -1,12 +1,13 @@
 /* Noticias diarias de economía, finanzas y negocios. Tono de los KPI: "up" = dato positivo (verde), "down" = dato negativo o de riesgo (rojo), "" = neutro.
    Fuentes: Quartr, Finect, Morning Brew, Finviz y Yahoo Finance.
-   Cada noticia: d = panel de datos (kpi = [valor, etiqueta, tono "up"/"down"/""], chart = gráfico de barras opcional)
+   Cada noticia: p = protagonistas [[nombre, explicación breve]], d = panel de datos (kpi = [valor, etiqueta, tono "up"/"down"/""], chart = gráfico de barras opcional)
    y n = texto en 3 niveles (1 básico, 2 intermedio, 3 avanzado). En cada nivel: t = [[sección, texto]], f = frase resumen,
    w = palabras del test {p, o[3], c, e}. Las palabras se marcan en el texto con <mark>. Ediciones de la más reciente a la más antigua. */
 window.NOTICIAS=[
 {fecha:"2026-12-11",dia:"Viernes, 11 de diciembre de 2026",
 es:[
-{id:"es-letras-1211",tema:"Deuda pública",titulo:"Las Letras del Tesoro a 9 meses pagan un 2,987 %, lo máximo desde septiembre de 2024",
+{id:"es-letras-1211",p:[["Tesoro Público", "Organismo del Ministerio de Economía que emite la deuda del Estado español para financiar sus gastos."], ["Letras del Tesoro", "Deuda del Estado a corto plazo (hasta 12 meses). Cualquier particular puede comprarlas desde 1.000 €."], ["BCE (Banco Central Europeo)", "Fija los tipos de interés de la zona euro. Sus decisiones marcan cuánto pagan las Letras y los depósitos."]],
+tema:"Deuda pública",titulo:"Las Letras del Tesoro a 9 meses pagan un 2,987 %, lo máximo desde septiembre de 2024",
 fuentes:[["Finect · Letras a 9 meses al 2,987 %","https://finect.com/usuario/eduardogarcia/articulos/la-rentabilidad-de-las-letras-del-tesoro-a-9-meses-sube-al-2987-su-nivel-mas-alto-desde-septiembre-de-2024"],["Finect · Previsión del euríbor","https://www.finect.com/usuario/cesarbernal/articulos/previsiones-del-euribor-2026-seguira-bajando-o-se-mantendra-estable-durante-el-ano"]],
 d:{kpi:[["2,987 %","Letras a 9 meses (2,946 % antes)","up"],["2,732 %","Letras a 3 meses (2,665 % antes)","up"],["2.316 M€","Colocado (rango 1.500-2.500 M€)",""],["4.706 M€","Demanda total, el doble de lo colocado","up"]],
 chart:{t:"Rentabilidad de las Letras frente a otras referencias (%)",u:"%",l:["Depósito BCE","Letra 3 m","Letra 9 m","Euríbor 12 m (nov.)"],v:[2.5,2.732,2.987,3.314],hl:2,dec:3}},
@@ -25,7 +26,8 @@ w:[{p:"curva de tipos",o:["La gráfica de la inflación mensual","La representac
 {p:"tramo corto",o:["La parte de la curva con vencimientos de hasta unos 2 años, muy sensible a los bancos centrales","Los bonos con cupón bajo","La deuda emitida por comunidades autónomas"],c:0,e:"Reacciona sobre todo a lo que se espera del banco central en las próximas reuniones."}]}}}
 ],
 mundo:[
-{id:"mu-wallst-1211",tema:"Bolsa",titulo:"Wall Street se hunde un 3 %: el Dow pierde 1.586 puntos por la IA y la Fed",
+{id:"mu-wallst-1211",p:[["S&P 500 y Dow Jones", "Los dos índices más seguidos de la bolsa de EE. UU.: el S&P 500 reúne a 500 grandes empresas y el Dow Jones, a 30 muy conocidas."], ["Caterpillar", "Fabricante estadounidense de maquinaria pesada y de generadores eléctricos, muy usados en centros de datos."], ["Morgan Stanley y Barclays", "Grandes bancos de inversión de EE. UU. y Reino Unido. Sus economistas esperan más subidas de tipos de la Fed."]],
+tema:"Bolsa",titulo:"Wall Street se hunde un 3 %: el Dow pierde 1.586 puntos por la IA y la Fed",
 fuentes:[["Yahoo Finance · Cómo cerraron los índices el jueves","https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"],["Yahoo Finance · Wall St tumbles around 3%","https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-slip-nvidia-121628923.html"],["Yahoo Finance · Directo del mercado","https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html"]],
 d:{kpi:[["−3,13 %","Dow Jones (49.148,59)","down"],["−2,91 %","S&P 500 (7.046,57)","down"],["26,23","VIX, +5,5 puntos","down"],["3,7 %","IPC de EE. UU. en noviembre (igual)",""]],
 chart:{t:"Lo que queda de ganancia en 2026 tras el desplome (%)",u:"%",l:["Russell 2000","S&P 500","Dow Jones","Nasdaq"],v:[6.9,2.9,2.3,0.4],hl:3,dec:1}},
@@ -43,7 +45,8 @@ f:"El mercado pasa de comprar crecimiento a cualquier precio a exigir financiaci
 w:[{p:"endurecimiento monetario",o:["Que el banco central sube tipos o retira liquidez para frenar la inflación","Que el Gobierno sube impuestos","Que la moneda se aprecia frente al dólar"],c:0,e:"Encarece el crédito y reduce el valor presente de los beneficios futuros."},
 {p:"beta",o:["El dividendo esperado de una acción","La sensibilidad de una acción a los movimientos del mercado","La segunda emisión de acciones de una empresa"],c:1,e:"Una beta de 1,5 significa que, de media, si el mercado cae un 2 %, la acción cae un 3 %."}]}}},
 
-{id:"mu-nscale-1211",tema:"Inteligencia artificial",titulo:"Nscale frena el centro de datos de Anthropic por falta de financiación y arrastra a Caterpillar",
+{id:"mu-nscale-1211",p:[["Nscale", "Empresa británica que construye centros de datos para inteligencia artificial."], ["Anthropic", "Empresa estadounidense de inteligencia artificial, creadora de los modelos Claude. Ha contratado gran capacidad de cálculo con Nscale."], ["Caterpillar", "Fabricante de maquinaria y generadores. Tiene un pedido de generadores ligado al proyecto de Nscale para Anthropic."], ["CoreWeave y Nebius", "Empresas que alquilan capacidad de cálculo con chips de Nvidia («neoclouds»). Dependen, como Nscale, de conseguir financiación."]],
+tema:"Inteligencia artificial",titulo:"Nscale frena el centro de datos de Anthropic por falta de financiación y arrastra a Caterpillar",
 fuentes:[["Yahoo Finance · Nscale begins managed ramp-down","https://finance.yahoo.com/technology/article/nscale-begins-managed-ramp-down-at-data-center-anthropic-promised-45b-toward-160310846.html"],["Yahoo Finance · Caterpillar sinks as Nscale pauses","https://finance.yahoo.com/markets/stocks/articles/caterpillar-sinks-6-nscale-pauses-163444161.html"]],
 d:{kpi:[["45.000 M$","Compromiso de Anthropic a 6 años",""],["2.600 M$","Ingresos activos de Nscale (de 103.000 M$ contratados)","down"],["−7,8 %","Caterpillar en bolsa","down"],["T1 2027","Fecha prevista para cerrar la financiación",""]],
 chart:{t:"Caída en bolsa el jueves de valores ligados a centros de datos (%)",u:"%",l:["Ciena","Nebius","Caterpillar","CoreWeave","Nvidia"],v:[11.6,9.9,7.8,6.4,5.5],hl:2,dec:1}},
@@ -61,7 +64,8 @@ f:"El cuello de botella de la IA se desplaza de los chips al balance: quién fin
 w:[{p:"riesgo de contraparte",o:["El riesgo de que la otra parte de un contrato no cumpla sus obligaciones","El riesgo de que suba la inflación","El riesgo de que un competidor copie el producto"],c:0,e:"Un contrato de 45.000 M$ solo vale si ambas partes pueden cumplirlo."},
 {p:"capex",o:["Los gastos de personal","La inversión en activos físicos como edificios, máquinas o servidores","Las ventas a crédito"],c:1,e:"Viene de capital expenditure; en la IA son centros de datos, chips y energía."}]}}},
 
-{id:"mu-costco-1211",tema:"Resultados",titulo:"Costco bate previsiones: gana 5,66 $ por acción y sus ventas suben casi un 13 %",
+{id:"mu-costco-1211",p:[["Costco", "Cadena estadounidense de grandes almacenes por membresía: los socios pagan una cuota anual para comprar a granel a precios bajos. También tiene tiendas en España."], ["Ventas comparables", "Las ventas de las tiendas abiertas desde hace más de un año. Muestran cuánto crece el negocio sin contar aperturas nuevas."]],
+tema:"Resultados",titulo:"Costco bate previsiones: gana 5,66 $ por acción y sus ventas suben casi un 13 %",
 fuentes:[["Yahoo Finance · Costco earnings beat expectations","https://finance.yahoo.com/markets/article/costco-earnings-beat-expectations-boosted-by-gas-sales-and-customers-stocking-up-on-emergency-provisions-234109918.html"],["Yahoo Finance · Costco fiscal Q1 results","https://finance.yahoo.com/markets/stocks/articles/costco-wholesale-corporation-reports-first-211500332.html"]],
 d:{kpi:[["5,66 $","Beneficio por acción ajustado (4,96 $ esperado)","up"],["75.800 M$","Ingresos (74.900 M$ esperado)","up"],["+7,7 %","Ventas comparables sin gasolina ni divisa","up"],["+24 %","Subida de la acción en 2026","up"]],
 chart:{t:"Ventas comparables por región, sin gasolina ni divisa (%)",u:"%",l:["EE. UU.","Canadá","Resto del mundo","Total"],v:[8.3,4.8,7.3,7.7],hl:0,dec:1}},
@@ -79,7 +83,8 @@ f:"Calidad defensiva confirmada, pero la valoración deja poco recorrido: el mer
 w:[{p:"apalancamiento operativo",o:["Cuánto crece el beneficio cuando crecen las ventas, gracias a los costes fijos","El uso de deuda para recomprar acciones","La relación entre activos y fondos propios"],c:0,e:"Con costes fijos ya cubiertos, cada venta adicional deja más beneficio."},
 {p:"prima de valoración",o:["El sobreprecio que se paga por un bono","Lo que una acción cotiza por encima de sus comparables o de su media histórica por múltiplos","La comisión del bróker por comprar acciones caras"],c:1,e:"Se justifica por calidad o crecimiento, pero limita la subida si los resultados solo cumplen."}]}}},
 
-{id:"mu-asia-1211",tema:"Bolsa",titulo:"El castigo a los chips llega a Asia: Taiwán se desploma un 5 % y TSMC pierde casi un 9 % en la semana",
+{id:"mu-asia-1211",p:[["TSMC", "Empresa taiwanesa, el mayor fabricante de chips por encargo del mundo. Fabrica los chips de Nvidia y Apple, entre otros."], ["Samsung y SK Hynix", "Gigantes surcoreanos de la electrónica, líderes en chips de memoria para IA."], ["TAIEX, Kospi y Nikkei", "Los índices bursátiles principales de Taiwán, Corea del Sur y Japón."], ["Citigroup", "Gran banco estadounidense. Ha rebajado su previsión para la bolsa de Corea del Sur."]],
+tema:"Bolsa",titulo:"El castigo a los chips llega a Asia: Taiwán se desploma un 5 % y TSMC pierde casi un 9 % en la semana",
 fuentes:[["Yahoo Finance · Asian stocks trail Wall Street losses","https://finance.yahoo.com/markets/stocks/articles/passport-portfolio-us-markets-tumble-052405430.html"],["Yahoo Finance · Futures extend selloff","https://finance.yahoo.com/markets/stocks/articles/nasdaq-dow-p-500-futures-024905787.html"]],
 d:{kpi:[["−5 %","Bolsa de Taiwán el viernes","down"],["−9 %","TSMC en la semana","down"],["7.500","Nuevo objetivo de Citi para el Kospi (antes 10.000)","down"],["+41,8 %","Exportaciones de China en noviembre","up"]],
 chart:{t:"Caídas en la semana en Asia (%)",u:"%",l:["TSMC","Samsung","SK Hynix","Kospi","Nikkei"],v:[9,8,5,4,4],hl:0,dec:0}},
@@ -100,7 +105,8 @@ w:[{p:"aversión al riesgo",o:["La preferencia de los inversores por activos seg
 
 {fecha:"2026-12-10",dia:"Jueves, 10 de diciembre de 2026",
 es:[
-{id:"es-euribor-1210",tema:"Hipotecas y tipos",titulo:"El euríbor marca máximos desde 2024 y las hipotecas mixtas se encarecen antes del BCE",
+{id:"es-euribor-1210",p:[["Euríbor", "Tipo de interés al que se prestan dinero los grandes bancos de la zona euro. El de 12 meses es la referencia de casi todas las hipotecas variables en España."], ["BCE (Banco Central Europeo)", "El banco central de los países del euro, con sede en Fráncfort. Fija los tipos de interés oficiales y su objetivo es una inflación del 2 %."], ["Laboral Kutxa e Ibercaja", "Bancos españoles (vasco y aragonés). Son los primeros en subir el tipo fijo de sus hipotecas mixtas ante la previsible subida del BCE."]],
+tema:"Hipotecas y tipos",titulo:"El euríbor marca máximos desde 2024 y las hipotecas mixtas se encarecen antes del BCE",
 fuentes:[["Finect · Previsión del euríbor","https://www.finect.com/usuario/cesarbernal/articulos/previsiones-del-euribor-2026-seguira-bajando-o-se-mantendra-estable-durante-el-ano"],["Finect · Hipotecas mixtas en diciembre","https://www.finect.com/usuario/davidcarmona/articulos/las-hipotecas-mixtas-se-encarecen-en-diciembre-con-el-bce-y-las-fijas-en-el-foco"],["Finect · Euríbor hoy","https://www.finect.com/euribor"]],
 d:{kpi:[["3,314 %","Euríbor, media de noviembre","down"],["2,217 %","Hace un año",""],["90 %","Probabilidad de subida del BCE el 17 de diciembre",""],["805 €/mes","Cuota de referencia (150.000 € a 25 años)",""]],
 chart:{t:"Cuota mensual según dónde quede el euríbor (150.000 €, 25 años, diferencial 0,85 %)",u:"€",l:["3,05 %","3,314 %","3,40 %","3,70 %"],v:[783,805,813,838],hl:1}},
@@ -118,7 +124,8 @@ f:"Elegir entre fija y variable es apostar contra la curva de tipos: hay que com
 w:[{p:"descontar (el mercado descuenta)",o:["Aplicar una rebaja a un producto","Que los precios de mercado ya reflejan algo que se espera que ocurra","Restar impuestos al beneficio"],c:1,e:"Si una subida ya está descontada, su anuncio mueve poco: lo que mueve el precio es la sorpresa."},
 {p:"prima de plazo",o:["La rentabilidad extra que se exige por prestar o fijar un tipo durante más tiempo","Un bonus por pagar la hipoteca antes de tiempo","El seguro de vida asociado a la hipoteca"],c:0,e:"Explica en parte por qué una hipoteca fija suele empezar más cara que una variable."}]}}},
 
-{id:"es-degiro-1210",tema:"Inversión",titulo:"La IA se lleva el 59 % de lo que compra el inversor español en DEGIRO",
+{id:"es-degiro-1210",p:[["DEGIRO", "Bróker online de origen neerlandés y de bajo coste, muy usado por inversores particulares en España para comprar acciones y ETF."], ["Nvidia", "Empresa estadounidense que fabrica los chips (GPU) con los que se entrena casi toda la inteligencia artificial. Es la mayor posición de los clientes españoles de DEGIRO."], ["Vanguard FTSE All-World", "ETF de la gestora Vanguard que invierte a la vez en miles de empresas de todo el mundo. Es un producto típico de la inversión indexada."], ["Iberdrola y Enagás", "Iberdrola es la mayor eléctrica española; Enagás gestiona la red de gas natural de España. Ambas han subido mucho en bolsa en 2026."]],
+tema:"Inversión",titulo:"La IA se lleva el 59 % de lo que compra el inversor español en DEGIRO",
 fuentes:[["Finect · Lo que más compra el inversor español en DEGIRO","https://www.finect.com/usuario/avillanuevae/articulos/de-nvidia-al-etf-de-vanguard-acciones-y-etfs-que-mas-compra-el-inversor-espanol-en-el-broker-degiro"]],
 d:{kpi:[["59 %","Compras netas en tecnología e IA","up"],["24,0 %","Peso de los ETF (21,1 % antes)","up"],["7,72 %","Liquidez en cuenta (9,45 % antes)",""],["+9 %","Clientes en España","up"]],
 chart:{t:"Crecimiento del patrimonio custodiado en 2026 (hasta noviembre)",u:"%",l:["Vanguard All-World","Defensa","iShares MSCI World","Cripto","Monetarios y renta fija","Vanguard S&P 500"],v:[64.6,64,35,31,29,16.7],hl:0}},
@@ -136,7 +143,8 @@ f:"Flujos minoristas tan concentrados son una señal de sentimiento que conviene
 w:[{p:"promediar a la baja",o:["Comprar más de un activo cuando cae para rebajar el precio medio de compra","Vender poco a poco para reducir pérdidas","Bajar las comisiones de un fondo"],c:0,e:"Funciona si el activo se recupera; si sigue cayendo, aumenta la pérdida."},
 {p:"concentración sectorial",o:["La fusión de empresas de un mismo sector","El peso excesivo de un solo sector en una cartera o un índice","La regulación de un sector por el gobierno"],c:1,e:"Reduce la diversificación: si ese sector cae, toda la cartera lo nota."}]}}},
 
-{id:"es-div-1210",tema:"Bolsa española",titulo:"Aluvión de dividendos: diez empresas del Ibex 35 pagan en diciembre",
+{id:"es-div-1210",p:[["Ibex 35", "El índice de referencia de la Bolsa española: reúne a las 35 empresas cotizadas más grandes y negociadas."], ["BME (Bolsas y Mercados Españoles)", "La empresa que opera la Bolsa española. Publica el calendario oficial de dividendos."], ["Ferrovial", "Grupo español de infraestructuras (autopistas, aeropuertos, construcción). Cotiza en Madrid, Ámsterdam y Nueva York."], ["Enagás, Bankinter, Sabadell y Unicaja", "Gestor de la red de gas y tres bancos españoles que pagan dividendo este mes."]],
+tema:"Bolsa española",titulo:"Aluvión de dividendos: diez empresas del Ibex 35 pagan en diciembre",
 fuentes:[["Finect · 10 empresas del Ibex pagan en diciembre","https://www.finect.com/usuario/eduardogarcia/articulos/aluvion-de-dividendos-en-el-ibex-35-10-empresas-pagan-en-diciembre"],["Finect · Calendario de dividendos","https://www.finect.com/usuario/mariarefojos/articulos/calendario-de-dividendos-del-ibex-35-para-2024"]],
 d:{kpi:[["10","Empresas del Ibex que pagan en diciembre",""],["26.399 M€","Dividendos 1.er semestre 2026","up"],["+21,65 %","Frente al año anterior","up"],["+16,7 %","Crecimiento en 9 meses (el mayor de Europa)","up"]],
 chart:{t:"Dividendo bruto por acción en diciembre (€)",u:"€",l:["Ferrovial","Enagás","Bankinter","Fluidra","Merlin","Grifols","Sabadell","Unicaja","IAG"],v:[0.835,0.4,0.3378,0.33,0.2,0.15,0.07,0.0642,0.053],hl:0,dec:3}},
@@ -155,7 +163,8 @@ w:[{p:"payout",o:["El porcentaje del beneficio que se reparte como dividendo","E
 {p:"rentabilidad por dividendo",o:["El beneficio por acción","El dividendo anual dividido entre el precio de la acción","La subida de la acción en el año"],c:1,e:"Si una acción vale 20 € y paga 1 € al año, su rentabilidad por dividendo es del 5 %."}]}}}
 ],
 mundo:[
-{id:"mu-fed-1210",tema:"Bancos centrales",titulo:"La Fed sube los tipos al 4 %-4,25 % y anticipa dos subidas más en 2027",
+{id:"mu-fed-1210",p:[["Reserva Federal (Fed)", "El banco central de Estados Unidos. Sus decisiones sobre el dólar y los tipos de interés afectan a todos los mercados del mundo."], ["FOMC", "El comité de la Fed que vota los tipos de interés (12 votos). Se reúne ocho veces al año."], ["Kevin Warsh", "Presidente de la Fed. Ha defendido que el banco central decide con independencia del gobierno."], ["Donald Trump", "Presidente de Estados Unidos. Pedía a la Fed una fuerte bajada de tipos."]],
+tema:"Bancos centrales",titulo:"La Fed sube los tipos al 4 %-4,25 % y anticipa dos subidas más en 2027",
 fuentes:[["Morning Brew · Fed raises interest rates","https://www.morningbrew.com/stories/fed-raises-interest-rates"],["Yahoo Finance · Interest rates live","https://finance.yahoo.com/economy/live/fed-meeting-live-updates-fed-raises-rates-by-25-basis-points-for-the-second-time-this-year-190206747.html"],["Finect · La Fed reta a Trump","https://www.finect.com/usuario/davidcarmona/articulos/reunion-fed-diciembre-2026-tipos-de-interes"]],
 d:{kpi:[["4,00-4,25 %","Tipo oficial de la Fed",""],["12-0","Votación unánime",""],["2,9 %","PIB previsto 2026 (antes 2,3 %)","up"],["3,8 %","Inflación PCE de octubre (objetivo: 2 %)","down"]],
 chart:{t:"Tipo previsto por la Fed a final de cada año (mediana del dot plot)",u:"%",l:["2026","2027","2028","Largo plazo"],v:[4.1,4.6,4.1,3.4],hl:1,dec:1}},
@@ -173,7 +182,8 @@ f:"Si sube el tipo de largo plazo de la Fed, sube la tasa con la que se descuent
 w:[{p:"dot plot",o:["Un gráfico con el tipo de interés que cada miembro de la Fed prevé para el futuro","Un mapa de la inflación por estados","El gráfico diario del S&P 500"],c:0,e:"Cada punto es una previsión anónima. El mercado se fija sobre todo en la mediana."},
 {p:"tipo neutral",o:["El tipo que ni estimula ni frena la economía","El tipo de interés de los depósitos a la vista","El tipo que cobran los bancos entre sí por un día"],c:0,e:"La Fed lo aproxima con su previsión de largo plazo, que ahora está en el 3,4 %."}]}}},
 
-{id:"mu-avgo-1210",tema:"Resultados",titulo:"Broadcom casi duplica sus ingresos gracias a los chips de IA y eleva su previsión",
+{id:"mu-avgo-1210",p:[["Broadcom", "Gigante estadounidense de semiconductores. Diseña chips de redes y chips de IA a medida (XPU) para grandes tecnológicas, y vende software."], ["Alphabet (Google)", "Matriz de Google y uno de los mayores clientes de Broadcom: sus chips de IA propios se diseñan con su ayuda."], ["Analistas y consenso", "Los analistas de bancos y gestoras publican previsiones; su media (el consenso) es la referencia con la que se compara cada resultado."]],
+tema:"Resultados",titulo:"Broadcom casi duplica sus ingresos gracias a los chips de IA y eleva su previsión",
 fuentes:[["Yahoo Finance · Broadcom stock jumps","https://finance.yahoo.com/technology/ai/articles/broadcom-stock-jumps-ai-chip-112307983.html"],["Yahoo Finance · Q4 2026 earnings call highlights","https://finance.yahoo.com/markets/stocks/articles/broadcom-inc-avgo-q4-2026-002025492.html"],["Yahoo Finance · Upbeat outlook","https://finance.yahoo.com/markets/article/broadcom-gives-upbeat-outlook-tops-revenue-and-earnings-estimates-213922487.html"]],
 d:{kpi:[["35.440 M$","Ingresos del trimestre (+97 %)","up"],["22.300 M$","Ingresos por chips de IA (+245 %)","up"],["125.000 M$","Previsión de ingresos de IA en 2027 (antes 115.000)","up"],["66,4 %","Margen operativo","up"]],
 chart:{t:"Ingresos trimestrales (miles de millones de $)",u:"mil M$",l:["4.º trim. 2025","4.º trim. 2026","1.er trim. 2027 (previsión)"],v:[18.02,35.44,38.7],hl:1,dec:1}},
@@ -191,7 +201,8 @@ f:"Crecer un 97 % con márgenes del 66 % solo es posible con un fuerte poder de 
 w:[{p:"margen operativo",o:["El beneficio operativo (EBIT) dividido entre los ingresos","El margen que cobra el bróker","La diferencia entre el precio de compra y de venta de una acción"],c:0,e:"Un 66,4 % significa que de cada 100 $ vendidos quedan 66,4 $ antes de intereses e impuestos."},
 {p:"concentración de clientes",o:["Tener muchos clientes pequeños","Depender de unos pocos clientes para gran parte de los ingresos","Unificar la atención al cliente en una oficina"],c:1,e:"Es un riesgo: si un gran cliente reduce pedidos o fabrica sus propios chips, los ingresos caen de golpe."}]}}},
 
-{id:"mu-adbe-1210",tema:"Resultados",titulo:"Adobe bate previsiones pero se hunde en bolsa por una guía floja para 2027",
+{id:"mu-adbe-1210",p:[["Adobe", "Empresa estadounidense de software creativo: Photoshop, Premiere, Illustrator o Acrobat. Casi todos sus ingresos vienen de suscripciones."], ["Anil Chakravarthy", "Nuevo consejero delegado de Adobe desde este mes."], ["IA generativa", "Herramientas que crean imágenes, vídeos o textos a partir de una instrucción. El mercado teme que resten clientes al software de Adobe."]],
+tema:"Resultados",titulo:"Adobe bate previsiones pero se hunde en bolsa por una guía floja para 2027",
 fuentes:[["Yahoo Finance · Adobe stock sinks","https://finance.yahoo.com/markets/stocks/article/adobe-to-report-quarterly-results-as-software-stock-lags-amid-ai-disruption-worries-211236418.html"],["Quartr · Adobe investor relations","https://quartr.com/companies/adobe-inc_3963"]],
 d:{kpi:[["6,38 $","BPA ajustado (consenso 6,33 $)","up"],["6.870 M$","Ingresos del trimestre (consenso 6.827 M$)","up"],["27.900-28.100 M$","Guía de ingresos 2027 (consenso 29.050 M$)","down"],["−40 %","Acción en el año","down"]],
 chart:{t:"Recomendaciones de los analistas sobre Adobe",u:"",l:["Comprar","Mantener","Vender"],v:[11,25,8],hl:1,dec:0}},
@@ -209,7 +220,8 @@ f:"En el software, el mercado no valora el trimestre: valora cuánto tiempo pued
 w:[{p:"ARR (ingresos recurrentes anuales)",o:["Los ingresos anuales que se repiten por suscripciones activas","El beneficio anual antes de impuestos","La rentabilidad anual de la acción"],c:0,e:"Es la métrica clave en el software por suscripción: indica la base de ingresos asegurada."},
 {p:"compresión de múltiplos",o:["Una caída de ratios de valoración como el PER aunque los beneficios no bajen","La fusión de dos empresas","Una reducción del número de acciones por recompras"],c:0,e:"Ocurre cuando el mercado reduce sus expectativas de crecimiento futuro."}]}}},
 
-{id:"mu-nvda-1210",tema:"Empresas",titulo:"Nvidia presenta por fin sus cuentas y admite que sus controles internos «no son eficaces»",
+{id:"mu-nvda-1210",p:[["Nvidia", "La mayor fabricante de chips para inteligencia artificial del mundo y una de las empresas más grandes de la bolsa."], ["Jensen Huang", "Cofundador y consejero delegado de Nvidia. Está bajo investigación de las autoridades estadounidenses."], ["SEC", "El supervisor de los mercados de valores de EE. UU. (como la CNMV en España). Recibe los informes 10-Q y 10-K de las cotizadas."], ["Stifel", "Banco de inversión estadounidense. Su analista Ruben Roy cree que el negocio de Nvidia no cambia, pero su riesgo sí."]],
+tema:"Empresas",titulo:"Nvidia presenta por fin sus cuentas y admite que sus controles internos «no son eficaces»",
 fuentes:[["Yahoo Finance · Nvidia just filed its delayed quarterly report","https://finance.yahoo.com/markets/stocks/articles/nvidia-just-filed-delayed-quarterly-215935775.html"],["Yahoo Finance · Nvidia warning label","https://finance.yahoo.com/markets/article/nvidia-just-put-a-giant-warning-label-on-its-own-stock-110535507.html"],["Morning Brew · US charges CEO with smuggling chips","https://www.morningbrew.com/stories/us-charges-ceo-with-smuggling-chips-to-china"]],
 d:{kpi:[["≈ −30 %","Acción en 2026","down"],["9,0x","PER a futuro (media de 5 años: 35x)",""],["+3 %","Subida fuera de hora tras el 10-Q","up"],["130.000 M$","Previsión de ingresos del trimestre hasta febrero",""]],
 chart:{t:"PER a futuro de Nvidia: hoy frente a su media de 5 años",u:"x",l:["Hoy","Media 5 años"],v:[9,35],hl:0,dec:1}},
