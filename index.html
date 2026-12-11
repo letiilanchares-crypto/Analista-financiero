@@ -199,6 +199,12 @@ h1,h2,h3{letter-spacing:-.025em}
 .hb .t i{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--lv) 35%,var(--panel));animation:grow .7s ease-out}.hb .r.hl .t i{background:var(--lv)}
 .hb .r b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @keyframes rise{from{transform:scaleY(0)}}
+.crs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px;background:var(--panel);border-radius:16px;padding:5px;box-shadow:var(--sh)}
+.crs button{border:0;background:none;border-radius:12px;min-height:44px;font-weight:700;font-size:15px;color:var(--mute)}
+.crs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.lvs.many{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-left:-2px;margin-right:-2px}
+.lvs.many .lv{flex:0 0 150px;scroll-snap-align:start}
+.card.pend ul{margin:6px 0 10px;padding-left:20px}.card.pend li{margin-bottom:4px;font-size:15px}.card.pend h3{margin:0 0 6px;font-size:20px}
 .hb .r.ng .t i,.hb .r.ng.hl .t i{background:var(--ko)}.hb .r.ng b{color:var(--ko)}
 .mt{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:var(--sh);font-size:14px}
 .mt th{text-align:left;font-size:11.5px;color:var(--mute);padding:10px 10px 6px;font-weight:600}
@@ -216,6 +222,7 @@ h1,h2,h3{letter-spacing:-.025em}
 </style>
 <script src="curso.js"></script>
 <script src="noticias.js"></script>
+<script src="cfa.js"></script>
 <script>
 {
 const ICON={
@@ -227,12 +234,13 @@ who:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>'};
 
-const LV=window.CURSO||[];
+const COURSES={fa:window.CURSO||[],cfa:window.CFA||[]};let LV=COURSES.fa;
 const V=document.getElementById('v'),ST=document.getElementById('st'),ROOT=document.documentElement;
 const KEY='analista-v1',MAXL=5,REF=10*60*1000;
 const fresh=()=>({done:{},xp:0,lives:MAXL,lt:Date.now(),streak:0,last:'',lv:'P',tab:'learn',reg:'es',nw:{lvl:1,pend:null,pendFrom:'',days:{}}});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!S.course)S.course='fa';if(!S.lvc)S.lvc={fa:S.lv||'P',cfa:'C1'};
 if(!S.nw)S.nw={lvl:1,pend:null,pendFrom:'',days:{}};if(!S.tab)S.tab='learn';if(!S.reg)S.reg='es';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -257,7 +265,7 @@ function wf(rows,u){const mx=Math.max(...rows.map(r=>Math.abs(r[1])));return `<d
 function bal(b){const col=(arr,base)=>{const tot=arr.reduce((s,x)=>s+x[1],0);return `<div class="stk">${arr.map(([l,v],i)=>`<div class="blk" style="flex:${v};background:color-mix(in srgb,${base} ${100-i*14}%,#888)"><b>${fmt(v)}</b>${l}</div>`).join('')}</div><div class="note">Total ${fmt(tot)}</div>`};
   return `<div class="bal"><div class="bc"><h5>Activo</h5>${col(b.a,'var(--lv)')}</div><div class="bc"><h5>Pasivo y patrimonio neto</h5>${col(b.p,'var(--ink)')}</div></div>`}
 function kpis(k){return `<div class="kpis">${k.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`}
-function screen(s){let h=`<span class="tag${s.real?' real':''}">${s.real?ICON.chart.replace('<svg','<svg width="14" height="14"')+' Ejemplo real':'Teoría'}</span><h3>${s.real?s.h.replace(/^Ejemplo real:\s*/,'').replace(/^./,m=>m.toUpperCase()):s.h}</h3>`;
+function screen(s){let h=`<span class="tag${s.real||s.ex?' real':''}">${s.real?ICON.chart.replace('<svg','<svg width="14" height="14"')+' Ejemplo real':s.ex?'Ejemplo resuelto':'Teoría'}</span><h3>${s.real?s.h.replace(/^Ejemplo real:\s*/,'').replace(/^./,m=>m.toUpperCase()):s.h}</h3>`;
   (s.p||[]).forEach(p=>h+=`<p>${p}</p>`);
   if(s.tb)h+=tbl(s.tb);if(s.kpi)h+=kpis(s.kpi);if(s.bars)h+=bars(s.bars);if(s.wf)h+=wf(s.wf);if(s.bal)h+=bal(s.bal);
   if(s.key)h+=`<div class="key">${s.key}</div>`;if(s.src)h+=`<span class="src">Fuente: ${s.src}</span>`;return nb(h)}
@@ -265,21 +273,26 @@ function casoBody(c){const real=/datos reales/i.test(c.t);return nb(`<p>${c.intr
 
 /* ---------- mapa ---------- */
 function map(){
-  document.body.classList.remove('inles');R=null;stats();const lv=lvOf(S.lv);setLv(lv);
-  const all=LV.flatMap(l=>l.ch),dn=all.filter(c=>S.done[c.id]).length;
-  let h=`<section class="hero"><h1>De cero a experta en análisis financiero</h1><p class="sub">Tres niveles, ${all.length} capítulos y cuentas reales de Inditex, Apple, Amazon, Santander y más. ${dn} de ${all.length} capítulos completados.</p><div class="bar"><i style="width:${dn/all.length*100}%"></i></div></section>`;
-  h+=`<nav class="lvs" aria-label="Niveles">${LV.map(l=>{const d=l.ch.filter(c=>S.done[c.id]).length;return `<button class="lv" style="--c:${l.col}" data-lv="${l.id}" aria-pressed="${l.id===lv.id}"><b>${l.t}</b><span>${d}/${l.ch.length} capítulos</span><div class="bar"><i style="width:${d/l.ch.length*100}%"></i></div></button>`}).join('')}</nav>`;
+  document.body.classList.remove('inles');R=null;stats();LV=COURSES[S.course]||COURSES.fa;const cfa=S.course==='cfa';const lv=lvOf(S.lvc[S.course]);setLv(lv);
+  const all=LV.flatMap(l=>l.ch),dn=all.filter(c=>S.done[c.id]).length,tot=Math.max(1,all.length);
+  let h=`<div class="crs" role="tablist"><button data-course="fa" aria-selected="${!cfa}">Análisis financiero</button><button data-course="cfa" aria-selected="${cfa}">CFA Nivel I</button></div>`;
+  h+=cfa?`<section class="hero"><h1>CFA Nivel I</h1><p class="sub">Programa oficial 2027 (exámenes desde febrero de 2027): 10 áreas y preguntas tipo test de 3 opciones, como en el examen. ${all.length} capítulos disponibles, ${dn} completados. Las áreas en preparación se irán añadiendo.</p><div class="bar"><i style="width:${dn/tot*100}%"></i></div></section>`
+    :`<section class="hero"><h1>De cero a experta en análisis financiero</h1><p class="sub">Tres niveles, ${all.length} capítulos y cuentas reales de Inditex, Apple, Amazon, Santander y más. ${dn} de ${all.length} capítulos completados.</p><div class="bar"><i style="width:${dn/tot*100}%"></i></div></section>`;
+  h+=`<nav class="lvs${cfa?' many':''}" aria-label="${cfa?'Áreas':'Niveles'}">${LV.map(l=>{const d=l.ch.filter(c=>S.done[c.id]).length;return `<button class="lv" style="--c:${l.col}" data-lv="${l.id}" aria-pressed="${l.id===lv.id}"><b>${l.t}</b><span>${l.ch.length?`${d}/${l.ch.length} capítulos`:'En preparación'}</span><div class="bar"><i style="width:${l.ch.length?d/l.ch.length*100:0}%"></i></div></button>`}).join('')}</nav>`;
   const d=lv.ch.filter(c=>S.done[c.id]).length;
-  h+=`<div class="lvh"><h2>Nivel ${lv.t.toLowerCase()}</h2><span>${d} de ${lv.ch.length}</span></div><p class="lvd">${lv.sub}</p><ol class="tl">`;
+  h+=`<div class="lvh"><h2>${cfa?lv.t:'Nivel '+lv.t.toLowerCase()}</h2><span>${lv.ch.length?d+' de '+lv.ch.length:''}</span></div><p class="lvd">${lv.sub}</p>`;
+  if(!lv.ch.length){h+=`<article class="card pend"><span class="tag">En preparación</span><h3>Módulos oficiales de esta área</h3><ul>${(lv.pend||[]).map(m=>`<li>${m}</li>`).join('')}</ul><p class="note">Estos capítulos se añadirán con la misma estructura: teoría, ejemplo resuelto, caso práctico y preguntas tipo examen.</p></article>`}
+  else{h+=`<ol class="tl">`;
   lv.ch.forEach((c,i)=>{const done=S.done[c.id],u=unlocked(lv,i),cls=done?'dn':u?'on':'lk';
-    h+=`<li class="${cls}"><button class="chb" data-ch="${c.id}" ${u?'':'disabled aria-disabled="true"'}><span class="nd">${done?ICON.check:u?i+1:ICON.lock}</span><span class="cd"><b>${c.t}</b><span class="em">Ejemplo real: ${c.emp}</span><span class="mt"><span class="tag2">${c.s.length} pantallas</span><span class="tag2">${c.q.length} preguntas</span>${done?`<span class="tag2 dn">Completado · ${done.acc} %</span>`:u?'<span class="tag2 go">Empezar</span>':'<span class="tag2">Completa el anterior</span>'}</span></span></button></li>`});
-  h+=`</ol><p class="foot-note">Puedes empezar cualquier nivel. Dentro de cada nivel, los capítulos se desbloquean en orden.</p><button class="reset" data-a="reset">Reiniciar progreso</button>`;
-  V.innerHTML=h;
+    h+=`<li class="${cls}"><button class="chb" data-ch="${c.id}" ${u?'':'disabled aria-disabled="true"'}><span class="nd">${done?ICON.check:u?i+1:ICON.lock}</span><span class="cd"><b>${c.t}</b><span class="em">${cfa?'Temario oficial':'Ejemplo real'}: ${c.emp}</span><span class="mt"><span class="tag2">${c.s.length} pantallas</span><span class="tag2">${c.q.length} preguntas</span>${done?`<span class="tag2 dn">Completado · ${done.acc} %</span>`:u?'<span class="tag2 go">Empezar</span>':'<span class="tag2">Completa el anterior</span>'}</span></span></button></li>`});
+  h+=`</ol>`}
+  h+=`<p class="foot-note">Puedes empezar por ${cfa?'cualquier área':'cualquier nivel'}. Dentro de cada ${cfa?'área':'nivel'}, los capítulos se desbloquean en orden.</p><button class="reset" data-a="reset">Reiniciar progreso</button>`;
+  V.innerHTML=nb(h);
 }
 
 /* ---------- lección ---------- */
 let R=null,armed=false;
-function start(id){document.body.classList.add('inles');refill();if(S.lives<=0)return noLives();const lv=LV.find(l=>l.ch.some(c=>c.id===id)),c=lv.ch.find(x=>x.id===id);setLv(lv);
+function start(id){document.body.classList.add('inles');refill();if(S.lives<=0)return noLives();const lv=[...COURSES.fa,...COURSES.cfa].find(l=>l.ch.some(c=>c.id===id)),c=lv.ch.find(x=>x.id===id);setLv(lv);
   R={lv,c,ph:'s',i:0,q:c.q.map((_,i)=>i),qi:0,miss:new Set(),wrong:0,okc:0,xp:0,sel:null,chk:false,ord:null,last:false};lesson();window.scrollTo(0,0)}
 const nS=()=>R.c.s.length+1;
 const prog=()=>(R.ph==='s'?R.i:nS()+R.okc)/(nS()+R.c.q.length)*100;
@@ -290,7 +303,7 @@ function lesson(){
     if(R.i<R.c.s.length){V.innerHTML=top+`<article class="card ex">${screen(R.c.s[R.i])}</article><div class="foot"><button class="btn" data-a="next">Siguiente</button></div>`}
     else{V.innerHTML=top+`<article class="card ex"><span class="tag">Caso práctico</span><h3>${R.c.caso.t}</h3>${casoBody(R.c.caso)}<div class="key">Ahora responderás ${R.c.q.length} preguntas sobre este caso. Podrás volver a consultar los datos en cada pregunta.</div></article><div class="foot"><button class="btn" data-a="next">Empezar las preguntas</button></div>`}
   }else{
-    const qn=R.q[R.qi],q=R.c.q[qn];if(!R.ord)R.ord=shuffle([0,1,2,3]);
+    const qn=R.q[R.qi],q=R.c.q[qn];if(!R.ord)R.ord=shuffle(q.o.map((_,i)=>i));
     const opts=R.ord.map((o,j)=>{let c='';if(R.chk){if(o===q.c)c='ok';else if(o===R.sel)c='ko'}else if(o===R.sel)c='sel';
       return `<button class="opt ${c}" data-o="${o}" ${R.chk?'disabled':''}><span class="k">${'ABCD'[j]}</span><span>${nb(q.o[o])}</span></button>`}).join('');
     const tail=R.chk?`<div class="fb ${R.last?'ok':'ko'}"><b>${R.last?OKS[Math.floor(Math.random()*OKS.length)]:'Respuesta incorrecta'}</b>${R.last?'':`<p class="sol">Correcta: ${nb(q.o[q.c])}</p>`}<p>${nb(q.e)}</p><button class="btn" data-a="cont">Continuar</button></div>`
@@ -307,9 +320,9 @@ function cont(){if(!R.last&&S.lives<=0)return noLives();R.qi++;R.sel=null;R.chk=
 function finish(){
   const n=R.c.q.length,acc=Math.round(n/(n+R.wrong)*100),bonus=20+(R.wrong===0?10:0);
   S.xp+=bonus;R.xp+=bonus;const p=S.done[R.c.id];S.done[R.c.id]={acc:Math.max(acc,p?p.acc:0)};
-  const t=today();if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t}S.lv=R.lv.id;save();stats();
-  const idx=R.lv.ch.indexOf(R.c),nx=R.lv.ch[idx+1],lvIdx=LV.indexOf(R.lv),nl=!nx&&LV[lvIdx+1];
-  document.body.classList.remove('inles');V.innerHTML=`<section class="end"><svg class="medal" viewBox="0 0 96 96"><circle cx="48" cy="52" r="34" fill="${R.lv.col}"/><circle cx="48" cy="52" r="25" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M34 52l10 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${R.wrong===0?'¡Capítulo perfecto!':'¡Capítulo completado!'}</h2><p class="sub">${R.c.t}</p><div class="big"><div><b>+${R.xp}</b><span>XP</span></div><div><b>${acc} %</b><span>Precisión</span></div><div><b>${S.streak}</b><span>${S.streak===1?'Día de racha':'Días de racha'}</span></div></div>${nx?`<button class="btn" data-ch="${nx.id}">Siguiente capítulo</button>`:nl?`<button class="btn" data-lv="${nl.id}" data-go="1">Pasar al nivel ${nl.t.toLowerCase()}</button>`:''}<button class="btn alt" data-a="map">Volver al mapa</button></section>`;
+  const t=today();if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t}S.lvc[COURSES.cfa.includes(R.lv)?'cfa':'fa']=R.lv.id;save();stats();
+  const idx=R.lv.ch.indexOf(R.c),nx=R.lv.ch[idx+1],L2=COURSES.cfa.includes(R.lv)?COURSES.cfa:COURSES.fa,lvIdx=L2.indexOf(R.lv),nl=!nx&&L2[lvIdx+1];
+  document.body.classList.remove('inles');V.innerHTML=`<section class="end"><svg class="medal" viewBox="0 0 96 96"><circle cx="48" cy="52" r="34" fill="${R.lv.col}"/><circle cx="48" cy="52" r="25" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M34 52l10 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${R.wrong===0?'¡Capítulo perfecto!':'¡Capítulo completado!'}</h2><p class="sub">${R.c.t}</p><div class="big"><div><b>+${R.xp}</b><span>XP</span></div><div><b>${acc} %</b><span>Precisión</span></div><div><b>${S.streak}</b><span>${S.streak===1?'Día de racha':'Días de racha'}</span></div></div>${nx?`<button class="btn" data-ch="${nx.id}">Siguiente capítulo</button>`:nl?`<button class="btn" data-lv="${nl.id}" data-go="1">${COURSES.cfa.includes(nl)?'Pasar al área: '+nl.t:'Pasar al nivel '+nl.t.toLowerCase()}</button>`:''}<button class="btn alt" data-a="map">Volver al mapa</button></section>`;
   R=null;window.scrollTo(0,0);
 }
 function noLives(){document.body.classList.remove('inles');R=null;stats();const m=Math.max(1,Math.ceil((REF-(Date.now()-S.lt))/60000));
@@ -383,7 +396,8 @@ V.addEventListener('click',e=>{
   if(b.dataset.reg){S.reg=b.dataset.reg;save();news();return}
   if(b.dataset.ed){edSel=b.dataset.ed;news();return}
   if(b.dataset.ch)return start(b.dataset.ch);
-  if(b.dataset.lv){S.lv=b.dataset.lv;save();map();if(b.dataset.go)window.scrollTo(0,0);return}
+  if(b.dataset.course){S.course=b.dataset.course;save();map();return}
+  if(b.dataset.lv){const id=b.dataset.lv;S.course=COURSES.cfa.some(l=>l.id===id)?'cfa':'fa';S.lvc[S.course]=id;save();map();if(b.dataset.go)window.scrollTo(0,0);return}
   if(b.dataset.o!=null&&R&&!R.chk){R.sel=+b.dataset.o;return lesson()}
   const a=b.dataset.a;
   if(a==='next'){if(R.i<R.c.s.length)R.i++;else R.ph='q';lesson();window.scrollTo(0,0)}
