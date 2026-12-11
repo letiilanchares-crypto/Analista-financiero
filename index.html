@@ -128,7 +128,7 @@ body.inles .tabs{display:none}
 .an .bar{background:color-mix(in srgb,var(--bg) 25%,transparent)}.an .bar i{background:var(--bg)}
 .an .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.an .nums div{background:color-mix(in srgb,var(--bg) 12%,transparent);border-radius:12px;padding:10px}.an .nums b{display:block;font-size:22px;line-height:1.1}.an .nums span{font-size:12px;opacity:.8}
 .hist{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:8px}.hist div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;opacity:.9}.hist i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--bg);min-height:3px}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}.rg button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:16px}.rg button[aria-pressed=true]{border-color:var(--lv);box-shadow:0 3px 0 var(--lv);color:var(--lv)}
+.rg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 14px}.rg button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:16px}.rg button[aria-pressed=true]{border-color:var(--lv);box-shadow:0 3px 0 var(--lv);color:var(--lv)}
 .nc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:14px}
 .ntop{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--lv) 14%,var(--panel));color:var(--lv)}.nnum{font-size:13px;color:var(--mute)}
 .nc h3{font-size:21px;line-height:1.2;margin:4px 0 12px;text-wrap:balance}
@@ -199,6 +199,13 @@ h1,h2,h3{letter-spacing:-.025em}
 .hb .t i{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--lv) 35%,var(--panel));animation:grow .7s ease-out}.hb .r.hl .t i{background:var(--lv)}
 .hb .r b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @keyframes rise{from{transform:scaleY(0)}}
+.hb .r.ng .t i,.hb .r.ng.hl .t i{background:var(--ko)}.hb .r.ng b{color:var(--ko)}
+.mt{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:var(--sh);font-size:14px}
+.mt th{text-align:left;font-size:11.5px;color:var(--mute);padding:10px 10px 6px;font-weight:600}
+.mt td{padding:9px 10px;border-top:1px solid var(--line);line-height:1.3}
+.mt td+td,.mt th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mt td:nth-child(2){font-weight:700}.mt td.down{color:var(--ko)}.mt td.up{color:var(--ok)}
+@media(max-width:400px){.rg button{font-size:14px}.mt{font-size:13px}.mt td{padding:8px 7px}}
 .nth{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.nth h3{flex:1}
 .who{flex:none;width:44px;height:44px;margin-top:2px;border-radius:14px;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--lv) 12%,var(--panel));color:var(--lv);transition:background .2s,color .2s}
 .who svg{width:22px;height:22px}.who.on{background:var(--lv);color:#fff}
@@ -314,7 +321,8 @@ const NW=window.NOTICIAS||[];
 const LVN=['','Básico','Intermedio','Avanzado'],NCOL='#6c5ce7';
 const fd=(v,d)=>{const n=v<0,a=Math.abs(v);let [i,f]=a.toFixed(d).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n?'−':'')+i+(f?','+f:'')};
 function chartH(c){const mx=Math.max(...c.v),d=c.dec!=null?c.dec:(c.v.every(Number.isInteger)?0:1),u=c.u?(c.u==='%'||c.u==='€'||c.u==='x'?' '+c.u:' '+c.u):'';
-  if(c.l.length>4)return `<figure class="vc"><figcaption>${c.t}</figcaption><div class="hb">${c.l.map((l,i)=>`<div class="r${i===c.hl?' hl':''}"><span>${l}</span><div class="t"><i style="width:${Math.max(3,c.v[i]/mx*100)}%"></i></div><b>${fd(c.v[i],d)}${u}</b></div>`).join('')}</div></figure>`;
+  const neg=c.v.some(x=>x<0),ma=Math.max(...c.v.map(Math.abs));
+  if(c.l.length>4||neg)return `<figure class="vc"><figcaption>${c.t}</figcaption><div class="hb">${c.l.map((l,i)=>`<div class="r${i===c.hl?' hl':''}${c.v[i]<0?' ng':''}"><span>${l}</span><div class="t"><i style="width:${Math.max(3,Math.abs(c.v[i])/ma*100)}%"></i></div><b>${neg&&c.v[i]>0?'+':''}${fd(c.v[i],d)}${u}</b></div>`).join('')}</div></figure>`;
   return `<figure class="vc"><figcaption>${c.t}</figcaption><div class="cols">${c.l.map((l,i)=>`<div class="col${i===c.hl?' hl':''}"><span class="cv">${fd(c.v[i],d)}${u}</span><i style="height:${Math.max(4,c.v[i]/mx*78)}%"></i><span class="cl">${l}</span></div>`).join('')}</div></figure>`}
 let edSel=null;const openWho=new Set();
 const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return ds(d)};
@@ -343,7 +351,11 @@ function news(){
   h+=`</section>`;
   // regiones
   const reg=S.reg==='mundo'?'mundo':'es',list=ed[reg];
-  h+=`<div class="rg"><button data-reg="es" aria-pressed="${reg==='es'}">España · ${ed.es.length}</button><button data-reg="mundo" aria-pressed="${reg==='mundo'}">Mundo · ${ed.mundo.length}</button></div>`;
+  h+=`<div class="rg"><button data-reg="es" aria-pressed="${S.reg==='es'}">España · ${ed.es.length}</button><button data-reg="mundo" aria-pressed="${S.reg==='mundo'}">Mundo · ${ed.mundo.length}</button><button data-reg="mercado" aria-pressed="${S.reg==='mercado'}">Mercado</button></div>`;
+  if(S.reg==='mercado'){const m=ed.mercado;
+    h+=m?`<article class="nc"><div class="ntop"><span class="chip">Situación del mercado</span><span class="nnum">Frente a hace un año</span></div><h3>${m.titulo}</h3><div class="key"><b>En una frase:</b> ${m.f}</div><div class="dash"><h4>Hoy frente a hace un año</h4><table class="mt"><thead><tr><th>Indicador</th><th>Hoy</th><th>Hace 1 año</th></tr></thead><tbody>${m.tabla.map(([a,b,c,t])=>`<tr><td>${a}</td><td class="${t||''}">${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>${m.chart?chartH(m.chart):''}</div>${m.t.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<details class="fu"><summary>Fuentes</summary>${m.fuentes.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</details></article>`
+      :`<article class="nc"><h3>Situación del mercado</h3><p>Esta edición no incluye el análisis del mercado. Se publica con la edición de cada mañana.</p></article>`;
+    V.innerHTML=nb(h);return}
   list.forEach((it,i)=>{const v=it.n[l];
     h+=`<article class="nc"><div class="ntop"><span class="chip">${it.tema}</span><span class="nnum">${i+1} de ${list.length}</span></div><div class="nth"><h3>${it.titulo}</h3>${it.p?`<button class="who${openWho.has(it.id)?' on':''}" data-who="${it.id}" aria-expanded="${openWho.has(it.id)}" aria-label="Quién es quién en esta noticia" title="Quién es quién">${ICON.who}</button>`:''}</div>${it.p&&openWho.has(it.id)?`<div class="wbox"><b>Quién es quién</b>${it.p.map(([n,d])=>`<p><strong>${n}</strong>${d}</p>`).join('')}</div>`:''}${v.t.map(([a,b])=>`<h4>${a}</h4><p>${b}</p>`).join('')}<div class="key"><b>En una frase:</b> ${v.f}</div>`;
     if(it.d)h+=`<div class="dash"><h4>Los datos clave</h4><div class="dk">${it.d.kpi.map(([a,b,t])=>`<div class="${t||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div>${it.d.chart?chartH(it.d.chart):''}</div>`;
