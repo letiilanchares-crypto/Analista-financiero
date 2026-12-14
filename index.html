@@ -90,6 +90,7 @@ body.inles .tabs{display:none}
 .src{display:block;font-size:13px;color:var(--mute);margin-top:12px}
 .tb{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}.tb th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:6px 6px 6px 0;border-bottom:2px solid var(--ink)}.tb td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.tb td+td,.tb th+th{text-align:right;font-variant-numeric:tabular-nums}
 .tb.wide td+td{white-space:nowrap}
+.tb.txt td+td,.tb.txt th+th{text-align:left;white-space:normal;padding-left:10px}.tb.txt td:first-child{white-space:nowrap;font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}.kpis div{background:var(--bg);border-radius:14px;padding:12px}.kpis b{display:block;font-size:clamp(19px,5.5vw,24px);line-height:1.1;color:var(--lv);overflow-wrap:anywhere}.kpis span{font-size:13px;color:var(--mute)}
 .bars{display:grid;gap:10px;margin:8px 0 10px}.br .bl{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}.br .bl b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .bt{height:16px;background:var(--bg);border-radius:6px;overflow:hidden}.bt i{display:block;height:100%;background:var(--lv);border-radius:6px;animation:grow .6s ease-out}
@@ -259,7 +260,7 @@ const setLv=lv=>ROOT.style.setProperty('--lv',lv.col);
 function stats(){refill();ST.innerHTML=`<span class="pill" title="Racha de días">${ICON.flame}<b>${streak()}</b></span><span class="pill" title="Puntos de experiencia">XP <b>${S.xp}</b></span><span class="pill" title="Vidas">${ICON.heart}<b>${S.lives}</b></span>`}
 
 /* ---------- visuales ---------- */
-function tbl(t,wide){return `<table class="tb${wide?' wide':''}"><thead><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function tbl(t,wide){const txt=t.r.some(r=>r.slice(1).some(c=>String(c).replace(/<[^>]+>/g,'').length>24));return `<table class="tb${txt?' txt':wide?' wide':''}"><thead><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function bars(b){const mx=Math.max(...b.rows.map(r=>Math.abs(r[1])));return `<div class="bars">${b.rows.map(([l,v])=>`<div class="br"><div class="bl"><span>${l}</span><b>${fmt(v)} ${b.u}</b></div><div class="bt"><i class="${v<0?'neg':''}" style="width:${Math.max(2,Math.abs(v)/mx*100)}%"></i></div></div>`).join('')}</div>`}
 function wf(rows,u){const mx=Math.max(...rows.map(r=>Math.abs(r[1])));return `<div class="bars">${rows.map(([l,v,k])=>`<div class="br"><div class="bl"><span>${k==='t'?'<b>'+l+'</b>':l}</span><b>${k==='p'&&v>0?'+':''}${fmt(v)}</b></div><div class="bt"><i class="${k}" style="width:${Math.max(2,Math.abs(v)/mx*100)}%"></i></div></div>`).join('')}</div>`}
 function bal(b){const col=(arr,base)=>{const tot=arr.reduce((s,x)=>s+x[1],0);return `<div class="stk">${arr.map(([l,v],i)=>`<div class="blk" style="flex:${v};background:color-mix(in srgb,${base} ${100-i*14}%,#888)"><b>${fmt(v)}</b>${l}</div>`).join('')}</div><div class="note">Total ${fmt(tot)}</div>`};
